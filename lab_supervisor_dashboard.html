@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lab Supervisor Dashboard</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: #f4f7fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 15px 30px;
+      text-align: center;
+      font-size: 24px;
+    }
+
+    .container {
+      padding: 30px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #003366;
+    }
+
+    .status-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .status-table th, .status-table td {
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    .status-table th {
+      background-color: #e6f0ff;
+      color: #003366;
+    }
+
+    .status-online {
+      color: green;
+      font-weight: bold;
+    }
+
+    .status-offline {
+      color: red;
+      font-weight: bold;
+    }
+
+    .alert-settings {
+      margin-top: 40px;
+      background-color: white;
+      padding: 20px;
+      border: 1px solid #ddd;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .toggle-btn {
+      padding: 10px 20px;
+      background-color: #003366;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+
+    .toggle-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <header>Lab Supervisor Dashboard</header>
+
+  <div class="container">
+    <div>
+      <h2 class="section-title">Live Equipment Status</h2>
+      <table class="status-table">
+        <thead>
+          <tr>
+            <th>Equipment</th>
+            <th>Sensor ID</th>
+            <th>Status</th>
+            <th>Last Movement</th>
+          </tr>
+        </thead>
+        <tbody id="equipment-status-body">
+          <!-- JS will populate this -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert-settings">
+      <h2 class="section-title">Alert Settings</h2>
+      <p>Enable or disable real-time alerts for unauthorized movements.</p>
+      <button class="toggle-btn" onclick="toggleAlerts()">Toggle Alerts</button>
+      <p id="alert-status" style="margin-top: 10px; font-weight: bold;">Alerts: ON</p>
+    </div>
+  </div>
+
+  <script>
+    const equipmentList = [
+      { name: "Projector", sensorId: "S001", status: "Online", lastMovement: "2 mins ago" },
+      { name: "Router", sensorId: "S002", status: "Offline", lastMovement: "1 hour ago" },
+      { name: "Printer", sensorId: "S003", status: "Online", lastMovement: "10 mins ago" },
+      { name: "3D Printer", sensorId: "S004", status: "Online", lastMovement: "30 secs ago" }
+    ];
+
+    const tableBody = document.getElementById("equipment-status-body");
+
+    equipmentList.forEach(item => {
+      const row = document.createElement("tr");
+
+      row.innerHTML = `
+        <td>${item.name}</td>
+        <td>${item.sensorId}</td>
+        <td class="${item.status === 'Online' ? 'status-online' : 'status-offline'}">${item.status}</td>
+        <td>${item.lastMovement}</td>
+      `;
+
+      tableBody.appendChild(row);
+    });
+
+    let alertsEnabled = true;
+
+    function toggleAlerts() {
+      alertsEnabled = !alertsEnabled;
+      document.getElementById("alert-status").innerText = `Alerts: ${alertsEnabled ? 'ON' : 'OFF'}`;
+    }
+  </script>
+</body>
+</html>
